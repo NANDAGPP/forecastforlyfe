@@ -1,0 +1,1 @@
+Salin isi folder model dari Google Drive (SkripsiCollab/model) ke sini.

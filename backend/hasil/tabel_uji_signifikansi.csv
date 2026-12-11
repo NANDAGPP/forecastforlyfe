@@ -1,0 +1,16 @@
+pair,Ensemble lawan,Hubungan,Uji dipakai,Sisi,Statistik,Nilai-p,Kesimpulan
+BNBUSDT,LSTM,bersarang,Clark-West,satu sisi,0.15625251566366957,0.43791699176386056,Tidak terbukti berbeda
+BNBUSDT,GRU,bersarang,Clark-West,satu sisi,0.1578491751228148,0.43728782410667066,Tidak terbukti berbeda
+BNBUSDT,XGBoost,bersarang,Clark-West,satu sisi,0.2916013250185109,0.3852957311135293,Tidak terbukti berbeda
+BNBUSDT,ARIMA,tidak bersarang,Diebold-Mariano,dua sisi,-1.898168619197017,0.057673873207628956,Tidak terbukti berbeda
+BNBUSDT,Naive,tidak bersarang,Diebold-Mariano,dua sisi,0.35284056832348354,0.7242079681885625,Tidak terbukti berbeda
+BTCUSDT,LSTM,bersarang,Clark-West,satu sisi,0.866408130494675,0.19313319341828272,Tidak terbukti berbeda
+BTCUSDT,GRU,bersarang,Clark-West,satu sisi,1.6315818582249426,0.05138380128265696,Tidak terbukti berbeda
+BTCUSDT,XGBoost,bersarang,Clark-West,satu sisi,0.8810392993511685,0.1891482747695934,Tidak terbukti berbeda
+BTCUSDT,ARIMA,tidak bersarang,Diebold-Mariano,dua sisi,-0.4028795368361528,0.6870368458086404,Tidak terbukti berbeda
+BTCUSDT,Naive,tidak bersarang,Diebold-Mariano,dua sisi,0.2166742410563318,0.8284622237794639,Tidak terbukti berbeda
+ETHUSDT,LSTM,bersarang,Clark-West,satu sisi,0.795341040315045,0.21320757328727757,Tidak terbukti berbeda
+ETHUSDT,GRU,bersarang,Clark-West,satu sisi,1.1050391536229298,0.13457131193652638,Tidak terbukti berbeda
+ETHUSDT,XGBoost,bersarang,Clark-West,satu sisi,0.3009925013395958,0.38171010630325586,Tidak terbukti berbeda
+ETHUSDT,ARIMA,tidak bersarang,Diebold-Mariano,dua sisi,-1.4250032482561072,0.154156262149306,Tidak terbukti berbeda
+ETHUSDT,Naive,tidak bersarang,Diebold-Mariano,dua sisi,-0.43153891145516143,0.6660765658854346,Tidak terbukti berbeda

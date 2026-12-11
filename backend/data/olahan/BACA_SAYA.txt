@@ -1,0 +1,1 @@
+Salin isi folder data/olahan dari Google Drive (SkripsiCollab/data/olahan) ke sini.

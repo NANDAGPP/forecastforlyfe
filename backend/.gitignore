@@ -1,0 +1,9 @@
+# rahasia dan keadaan lokal, jangan masuk repositori
+.env
+*.db
+data_server/
+.venv/
+__pycache__/
+.pytest_cache/
+# ditulis saat pengemasan ke server
+KODE_VERSI

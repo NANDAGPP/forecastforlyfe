@@ -1,0 +1,59 @@
+{
+  "indikator": [
+    "return",
+    "return_log",
+    "rentang_harian",
+    "volume_relatif",
+    "rsi_14",
+    "macd",
+    "macd_sinyal",
+    "macd_histogram",
+    "atr_14",
+    "atr_relatif",
+    "bb_lebar",
+    "bb_posisi",
+    "sma_20",
+    "sma_50",
+    "ema_12",
+    "ema_26",
+    "jarak_sma_20",
+    "jarak_sma_50",
+    "adx_14",
+    "di_plus",
+    "di_minus"
+  ],
+  "sentimen": [
+    "fng_lag1",
+    "fng_perubahan"
+  ],
+  "semua_fitur": [
+    "return",
+    "return_log",
+    "rentang_harian",
+    "volume_relatif",
+    "rsi_14",
+    "macd",
+    "macd_sinyal",
+    "macd_histogram",
+    "atr_14",
+    "atr_relatif",
+    "bb_lebar",
+    "bb_posisi",
+    "sma_20",
+    "sma_50",
+    "ema_12",
+    "ema_26",
+    "jarak_sma_20",
+    "jarak_sma_50",
+    "adx_14",
+    "di_plus",
+    "di_minus",
+    "fng_lag1",
+    "fng_perubahan"
+  ],
+  "target": [
+    "target_close",
+    "target_return",
+    "target_arah"
+  ]
+}

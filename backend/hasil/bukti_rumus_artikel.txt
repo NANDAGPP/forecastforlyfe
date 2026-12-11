@@ -1,0 +1,242 @@
+Waktu pemeriksaan : 2026-12-11T14:58:29+00:00
+Artikel           : Equivalent: Jurnal Ilmiah Sosial Teknik (2026), Tabel 4 sampai 7
+Data penelitian   : data/olahan
+
+PERSAMAAN (2): ENSEMBLE DIHITUNG ULANG DENGAN model_dasar.gabung_ensemble
+  [COCOK] ramalan ensemble validasi dan uji terbentuk (1644 baris): hitung 1644, artikel 1644
+  [COCOK] beda relatif terbesar dengan ensemble.csv: hitung 0.000000, artikel 0.0
+
+PERSAMAAN (3)-(8): TABEL 4, 5, DAN 6
+  [COCOK] Tabel 4 BTCUSDT LSTM MAPE: hitung 1.436952, artikel 1.437
+  [COCOK] Tabel 4 BTCUSDT LSTM RMSE: hitung 2010.823795, artikel 2010.82
+  [COCOK] Tabel 4 BTCUSDT LSTM MAE: hitung 1478.100614, artikel 1478.1
+  [COCOK] Tabel 4 BTCUSDT LSTM DA: hitung 51.824818, artikel 51.82
+  [COCOK] Tabel 4 BTCUSDT GRU MAPE: hitung 1.445659, artikel 1.4457
+  [COCOK] Tabel 4 BTCUSDT GRU RMSE: hitung 2016.195604, artikel 2016.2
+  [COCOK] Tabel 4 BTCUSDT GRU MAE: hitung 1488.100887, artikel 1488.1
+  [COCOK] Tabel 4 BTCUSDT GRU DA: hitung 47.445255, artikel 47.45
+  [COCOK] Tabel 4 BTCUSDT XGBoost MAPE: hitung 1.433505, artikel 1.4335
+  [COCOK] Tabel 4 BTCUSDT XGBoost RMSE: hitung 2009.781384, artikel 2009.78
+  [COCOK] Tabel 4 BTCUSDT XGBoost MAE: hitung 1473.142531, artikel 1473.14
+  [COCOK] Tabel 4 BTCUSDT XGBoost DA: hitung 50.729927, artikel 50.73
+  [COCOK] Tabel 4 BTCUSDT Ensemble MAPE: hitung 1.435626, artikel 1.4356
+  [COCOK] Tabel 4 BTCUSDT Ensemble RMSE: hitung 2007.917248, artikel 2007.92
+  [COCOK] Tabel 4 BTCUSDT Ensemble MAE: hitung 1476.262407, artikel 1476.26
+  [COCOK] Tabel 4 BTCUSDT Ensemble DA: hitung 49.270073, artikel 49.27
+  [COCOK] Tabel 4 BTCUSDT ARIMA MAPE: hitung 1.434986, artikel 1.435
+  [COCOK] Tabel 4 BTCUSDT ARIMA RMSE: hitung 2012.239892, artikel 2012.24
+  [COCOK] Tabel 4 BTCUSDT ARIMA MAE: hitung 1477.250863, artikel 1477.25
+  [COCOK] Tabel 4 BTCUSDT ARIMA DA: hitung 50.000000, artikel 50.0
+  [COCOK] Tabel 4 BTCUSDT Naive MAPE: hitung 1.435854, artikel 1.4359
+  [COCOK] Tabel 4 BTCUSDT Naive RMSE: hitung 2006.339277, artikel 2006.34
+  [COCOK] Tabel 4 BTCUSDT Naive MAE: hitung 1477.497555, artikel 1477.5
+  [COCOK] Tabel 4 BTCUSDT Naive DA: hitung None, artikel None
+  [COCOK] Tabel 5 BTCUSDT Ensemble vs LSTM (CW) statistik: hitung 0.866408, artikel 0.866
+  [COCOK] Tabel 5 BTCUSDT Ensemble vs LSTM (CW) nilai-p: hitung 0.193133, artikel 0.193
+  [COCOK] Tabel 5 BTCUSDT Ensemble vs GRU (CW) statistik: hitung 1.631582, artikel 1.632
+  [COCOK] Tabel 5 BTCUSDT Ensemble vs GRU (CW) nilai-p: hitung 0.051384, artikel 0.051
+  [COCOK] Tabel 5 BTCUSDT Ensemble vs XGBoost (CW) statistik: hitung 0.881039, artikel 0.881
+  [COCOK] Tabel 5 BTCUSDT Ensemble vs XGBoost (CW) nilai-p: hitung 0.189148, artikel 0.189
+  [COCOK] Tabel 5 BTCUSDT Ensemble vs ARIMA (DM) statistik: hitung -0.402880, artikel -0.403
+  [COCOK] Tabel 5 BTCUSDT Ensemble vs ARIMA (DM) nilai-p: hitung 0.687037, artikel 0.687
+  [COCOK] Tabel 5 BTCUSDT Ensemble vs Naive (DM) statistik: hitung 0.216674, artikel 0.217
+  [COCOK] Tabel 5 BTCUSDT Ensemble vs Naive (DM) nilai-p: hitung 0.828462, artikel 0.828
+  [COCOK] MAPE ensemble = MAPE rata-rata sederhana BTCUSDT (4 desimal): hitung 1.435600, artikel 1.4356
+  [COCOK] rata-rata selisih harian ensemble vs rata-rata sederhana BTCUSDT (% harga): hitung 0.000666, artikel <= 0.0007
+  [COCOK] Tabel 6 BTCUSDT LSTM rata-rata: hitung 0.333547, artikel 0.334
+  [COCOK] Tabel 6 BTCUSDT LSTM minimum: hitung 0.326835, artikel 0.327
+  [COCOK] Tabel 6 BTCUSDT LSTM maksimum: hitung 0.341204, artikel 0.341
+  [COCOK] Tabel 6 BTCUSDT GRU rata-rata: hitung 0.331462, artikel 0.331
+  [COCOK] Tabel 6 BTCUSDT GRU minimum: hitung 0.322573, artikel 0.323
+  [COCOK] Tabel 6 BTCUSDT GRU maksimum: hitung 0.338461, artikel 0.338
+  [COCOK] Tabel 6 BTCUSDT XGBoost rata-rata: hitung 0.334991, artikel 0.335
+  [COCOK] Tabel 6 BTCUSDT XGBoost minimum: hitung 0.322745, artikel 0.323
+  [COCOK] Tabel 6 BTCUSDT XGBoost maksimum: hitung 0.347478, artikel 0.347
+  [COCOK] Tabel 4 ETHUSDT LSTM MAPE: hitung 2.594146, artikel 2.5941
+  [COCOK] Tabel 4 ETHUSDT LSTM RMSE: hitung 122.411389, artikel 122.41
+  [COCOK] Tabel 4 ETHUSDT LSTM MAE: hitung 83.075438, artikel 83.08
+  [COCOK] Tabel 4 ETHUSDT LSTM DA: hitung 50.364964, artikel 50.36
+  [COCOK] Tabel 4 ETHUSDT GRU MAPE: hitung 2.595593, artikel 2.5956
+  [COCOK] Tabel 4 ETHUSDT GRU RMSE: hitung 122.440448, artikel 122.44
+  [COCOK] Tabel 4 ETHUSDT GRU MAE: hitung 83.119656, artikel 83.12
+  [COCOK] Tabel 4 ETHUSDT GRU DA: hitung 50.000000, artikel 50.0
+  [COCOK] Tabel 4 ETHUSDT XGBoost MAPE: hitung 2.589090, artikel 2.5891
+  [COCOK] Tabel 4 ETHUSDT XGBoost RMSE: hitung 122.260121, artikel 122.26
+  [COCOK] Tabel 4 ETHUSDT XGBoost MAE: hitung 83.033930, artikel 83.03
+  [COCOK] Tabel 4 ETHUSDT XGBoost DA: hitung 51.094891, artikel 51.09
+  [COCOK] Tabel 4 ETHUSDT Ensemble MAPE: hitung 2.591134, artikel 2.5911
+  [COCOK] Tabel 4 ETHUSDT Ensemble RMSE: hitung 122.304969, artikel 122.3
+  [COCOK] Tabel 4 ETHUSDT Ensemble MAE: hitung 83.026176, artikel 83.03
+  [COCOK] Tabel 4 ETHUSDT Ensemble DA: hitung 51.824818, artikel 51.82
+  [COCOK] Tabel 4 ETHUSDT ARIMA MAPE: hitung 2.614262, artikel 2.6143
+  [COCOK] Tabel 4 ETHUSDT ARIMA RMSE: hitung 123.170848, artikel 123.17
+  [COCOK] Tabel 4 ETHUSDT ARIMA MAE: hitung 83.632737, artikel 83.63
+  [COCOK] Tabel 4 ETHUSDT ARIMA DA: hitung 50.729927, artikel 50.73
+  [COCOK] Tabel 4 ETHUSDT Naive MAPE: hitung 2.593523, artikel 2.5935
+  [COCOK] Tabel 4 ETHUSDT Naive RMSE: hitung 122.441091, artikel 122.44
+  [COCOK] Tabel 4 ETHUSDT Naive MAE: hitung 83.061423, artikel 83.06
+  [COCOK] Tabel 4 ETHUSDT Naive DA: hitung None, artikel None
+  [COCOK] Tabel 5 ETHUSDT Ensemble vs LSTM (CW) statistik: hitung 0.795341, artikel 0.795
+  [COCOK] Tabel 5 ETHUSDT Ensemble vs LSTM (CW) nilai-p: hitung 0.213208, artikel 0.213
+  [COCOK] Tabel 5 ETHUSDT Ensemble vs GRU (CW) statistik: hitung 1.105039, artikel 1.105
+  [COCOK] Tabel 5 ETHUSDT Ensemble vs GRU (CW) nilai-p: hitung 0.134571, artikel 0.135
+  [COCOK] Tabel 5 ETHUSDT Ensemble vs XGBoost (CW) statistik: hitung 0.300993, artikel 0.301
+  [COCOK] Tabel 5 ETHUSDT Ensemble vs XGBoost (CW) nilai-p: hitung 0.381710, artikel 0.382
+  [COCOK] Tabel 5 ETHUSDT Ensemble vs ARIMA (DM) statistik: hitung -1.425003, artikel -1.425
+  [COCOK] Tabel 5 ETHUSDT Ensemble vs ARIMA (DM) nilai-p: hitung 0.154156, artikel 0.154
+  [COCOK] Tabel 5 ETHUSDT Ensemble vs Naive (DM) statistik: hitung -0.431539, artikel -0.432
+  [COCOK] Tabel 5 ETHUSDT Ensemble vs Naive (DM) nilai-p: hitung 0.666077, artikel 0.666
+  [COCOK] MAPE ensemble = MAPE rata-rata sederhana ETHUSDT (4 desimal): hitung 2.591100, artikel 2.5911
+  [COCOK] rata-rata selisih harian ensemble vs rata-rata sederhana ETHUSDT (% harga): hitung 0.000513, artikel <= 0.0007
+  [COCOK] Tabel 6 ETHUSDT LSTM rata-rata: hitung 0.333312, artikel 0.333
+  [COCOK] Tabel 6 ETHUSDT LSTM minimum: hitung 0.327444, artikel 0.327
+  [COCOK] Tabel 6 ETHUSDT LSTM maksimum: hitung 0.338296, artikel 0.338
+  [COCOK] Tabel 6 ETHUSDT GRU rata-rata: hitung 0.333118, artikel 0.333
+  [COCOK] Tabel 6 ETHUSDT GRU minimum: hitung 0.326959, artikel 0.327
+  [COCOK] Tabel 6 ETHUSDT GRU maksimum: hitung 0.337175, artikel 0.337
+  [COCOK] Tabel 6 ETHUSDT XGBoost rata-rata: hitung 0.333570, artikel 0.334
+  [COCOK] Tabel 6 ETHUSDT XGBoost minimum: hitung 0.324530, artikel 0.325
+  [COCOK] Tabel 6 ETHUSDT XGBoost maksimum: hitung 0.345597, artikel 0.346
+  [COCOK] Tabel 4 BNBUSDT LSTM MAPE: hitung 1.827654, artikel 1.8277
+  [COCOK] Tabel 4 BNBUSDT LSTM RMSE: hitung 26.501700, artikel 26.5
+  [COCOK] Tabel 4 BNBUSDT LSTM MAE: hitung 16.148888, artikel 16.15
+  [COCOK] Tabel 4 BNBUSDT LSTM DA: hitung 55.839416, artikel 55.84
+  [COCOK] Tabel 4 BNBUSDT GRU MAPE: hitung 1.828153, artikel 1.8282
+  [COCOK] Tabel 4 BNBUSDT GRU RMSE: hitung 26.501268, artikel 26.5
+  [COCOK] Tabel 4 BNBUSDT GRU MAE: hitung 16.147276, artikel 16.15
+  [COCOK] Tabel 4 BNBUSDT GRU DA: hitung 55.839416, artikel 55.84
+  [COCOK] Tabel 4 BNBUSDT XGBoost MAPE: hitung 1.821429, artikel 1.8214
+  [COCOK] Tabel 4 BNBUSDT XGBoost RMSE: hitung 26.507130, artikel 26.51
+  [COCOK] Tabel 4 BNBUSDT XGBoost MAE: hitung 16.088117, artikel 16.09
+  [COCOK] Tabel 4 BNBUSDT XGBoost DA: hitung 56.204380, artikel 56.2
+  [COCOK] Tabel 4 BNBUSDT Ensemble MAPE: hitung 1.825201, artikel 1.8252
+  [COCOK] Tabel 4 BNBUSDT Ensemble RMSE: hitung 26.499143, artikel 26.5
+  [COCOK] Tabel 4 BNBUSDT Ensemble MAE: hitung 16.123565, artikel 16.12
+  [COCOK] Tabel 4 BNBUSDT Ensemble DA: hitung 55.839416, artikel 55.84
+  [COCOK] Tabel 4 BNBUSDT ARIMA MAPE: hitung 1.843425, artikel 1.8434
+  [COCOK] Tabel 4 BNBUSDT ARIMA RMSE: hitung 26.978869, artikel 26.98
+  [COCOK] Tabel 4 BNBUSDT ARIMA MAE: hitung 16.270118, artikel 16.27
+  [COCOK] Tabel 4 BNBUSDT ARIMA DA: hitung 55.474453, artikel 55.47
+  [COCOK] Tabel 4 BNBUSDT Naive MAPE: hitung 1.832375, artikel 1.8324
+  [COCOK] Tabel 4 BNBUSDT Naive RMSE: hitung 26.420060, artikel 26.42
+  [COCOK] Tabel 4 BNBUSDT Naive MAE: hitung 16.197190, artikel 16.2
+  [COCOK] Tabel 4 BNBUSDT Naive DA: hitung None, artikel None
+  [COCOK] Tabel 5 BNBUSDT Ensemble vs LSTM (CW) statistik: hitung 0.156253, artikel 0.156
+  [COCOK] Tabel 5 BNBUSDT Ensemble vs LSTM (CW) nilai-p: hitung 0.437917, artikel 0.438
+  [COCOK] Tabel 5 BNBUSDT Ensemble vs GRU (CW) statistik: hitung 0.157849, artikel 0.158
+  [COCOK] Tabel 5 BNBUSDT Ensemble vs GRU (CW) nilai-p: hitung 0.437288, artikel 0.437
+  [COCOK] Tabel 5 BNBUSDT Ensemble vs XGBoost (CW) statistik: hitung 0.291601, artikel 0.292
+  [COCOK] Tabel 5 BNBUSDT Ensemble vs XGBoost (CW) nilai-p: hitung 0.385296, artikel 0.385
+  [COCOK] Tabel 5 BNBUSDT Ensemble vs ARIMA (DM) statistik: hitung -1.898169, artikel -1.898
+  [COCOK] Tabel 5 BNBUSDT Ensemble vs ARIMA (DM) nilai-p: hitung 0.057674, artikel 0.058
+  [COCOK] Tabel 5 BNBUSDT Ensemble vs Naive (DM) statistik: hitung 0.352841, artikel 0.353
+  [COCOK] Tabel 5 BNBUSDT Ensemble vs Naive (DM) nilai-p: hitung 0.724208, artikel 0.724
+  [COCOK] MAPE ensemble = MAPE rata-rata sederhana BNBUSDT (4 desimal): hitung 1.825200, artikel 1.8252
+  [COCOK] rata-rata selisih harian ensemble vs rata-rata sederhana BNBUSDT (% harga): hitung 0.000148, artikel <= 0.0007
+  [COCOK] uji binomial DA ensemble BNB/USDT nilai-p: hitung 0.030451, artikel 0.03
+  [COCOK] Tabel 6 BNBUSDT LSTM rata-rata: hitung 0.333200, artikel 0.333
+  [COCOK] Tabel 6 BNBUSDT LSTM minimum: hitung 0.329722, artikel 0.33
+  [COCOK] Tabel 6 BNBUSDT LSTM maksimum: hitung 0.337895, artikel 0.338
+  [COCOK] Tabel 6 BNBUSDT GRU rata-rata: hitung 0.332928, artikel 0.333
+  [COCOK] Tabel 6 BNBUSDT GRU minimum: hitung 0.329460, artikel 0.329
+  [COCOK] Tabel 6 BNBUSDT GRU maksimum: hitung 0.337545, artikel 0.338
+  [COCOK] Tabel 6 BNBUSDT XGBoost rata-rata: hitung 0.333872, artikel 0.334
+  [COCOK] Tabel 6 BNBUSDT XGBoost minimum: hitung 0.325371, artikel 0.325
+  [COCOK] Tabel 6 BNBUSDT XGBoost maksimum: hitung 0.337194, artikel 0.337
+  [COCOK] DM dua sisi ensemble vs model dasar, nilai-p terkecil: hitung 0.174854, artikel 0.175
+  [COCOK] DM dua sisi ensemble vs model dasar, nilai-p terbesar (4 desimal): hitung 0.958480, artikel 0.9585
+  [COCOK] DM ensemble vs rata-rata sederhana, nilai-p terkecil: hitung 0.301521, artikel 0.302
+  [COCOK] DM ensemble vs rata-rata sederhana, nilai-p terbesar: hitung 0.895611, artikel 0.896
+  [COCOK] DA ensemble gabungan 822 hari: hitung 52.311436, artikel 52.31
+  [COCOK] DA ensemble gabungan nilai-p: hitung 0.098419, artikel 0.098
+
+PERSAMAAN (9)-(12): GARCH, FHS, DRIFT, VaR, CVaR, MDD
+  [COCOK] persistensi GARCH data latih BNBUSDT (alpha + beta): hitung 0.998123, artikel 0.998
+  [COCOK] persistensi GARCH data latih BTCUSDT (alpha + beta): hitung 0.977494, artikel 0.977
+  [COCOK] persistensi GARCH data latih ETHUSDT (alpha + beta): hitung 0.982715, artikel 0.983
+  [COCOK] hari uji yang bertumpuk dengan risiko_harian.csv: hitung 274, artikel 274
+  [COCOK] VaR HS uji vs risiko_harian.csv, beda terbesar (poin persen): hitung 0.000000, artikel <= 1e-09
+  [COCOK] hari pelanggaran HS uji sama dengan risiko_harian.csv: hitung True, artikel True
+  [COCOK] VaR FHS uji vs risiko_harian.csv, beda terbesar (poin persen): hitung 0.000001, artikel <= 0.05
+  [COCOK] hari pelanggaran FHS uji sama dengan risiko_harian.csv: hitung True, artikel True
+  [COCOK] VaR FHS + drift uji vs risiko_harian.csv, beda terbesar (poin persen): hitung 0.000001, artikel <= 0.05
+  [COCOK] hari pelanggaran FHS + drift uji sama dengan risiko_harian.csv: hitung True, artikel True
+  [COCOK] MDD portofolio acuan data uji (%): hitung -35.256933, artikel -35.26
+  [COCOK] MDD puncak: hitung 2025-10-08, artikel 2025-10-08
+  [COCOK] MDD lembah: hitung 2025-11-21, artikel 2025-11-21
+
+PERSAMAAN (13)-(15): TABEL 7, KUPIEC DAN CHRISTOFFERSEN
+  [COCOK] Tabel 7 validasi HS pelanggaran: hitung 18, artikel 18
+  [COCOK] Tabel 7 validasi HS LR_POF: hitung 1.298561, artikel 1.299
+  [COCOK] Tabel 7 validasi HS p_POF: hitung 0.254476, artikel 0.254
+  [COCOK] Tabel 7 validasi HS LR_ind: hitung 2.612611, artikel 2.613
+  [COCOK] Tabel 7 validasi HS p_ind: hitung 0.106017, artikel 0.106
+  [COCOK] Tabel 7 validasi HS LR_cc: hitung 3.911172, artikel 3.911
+  [COCOK] Tabel 7 validasi HS p_cc: hitung 0.141482, artikel 0.141
+  [COCOK] Tabel 7 validasi HS rata-rata VaR (%): hitung 4.243548, artikel 4.24
+  [COCOK] Tabel 7 validasi HS diterima (lolos ketiga uji): hitung True, artikel True
+  [COCOK] Tabel 7 validasi HS keparahan pelanggaran (%): hitung 1.928335, artikel 1.93
+  [COCOK] Tabel 7 validasi HS kerugian kuantil (poin persen): hitung 0.339179, artikel 0.339
+  [COCOK] Tabel 7 validasi FHS pelanggaran: hitung 18, artikel 18
+  [COCOK] Tabel 7 validasi FHS LR_POF: hitung 1.298561, artikel 1.299
+  [COCOK] Tabel 7 validasi FHS p_POF: hitung 0.254476, artikel 0.254
+  [COCOK] Tabel 7 validasi FHS LR_ind: hitung 2.612611, artikel 2.613
+  [COCOK] Tabel 7 validasi FHS p_ind: hitung 0.106017, artikel 0.106
+  [COCOK] Tabel 7 validasi FHS LR_cc: hitung 3.911172, artikel 3.911
+  [COCOK] Tabel 7 validasi FHS p_cc: hitung 0.141482, artikel 0.141
+  [COCOK] Tabel 7 validasi FHS rata-rata VaR (%): hitung 4.651618, artikel 4.65
+  [COCOK] Tabel 7 validasi FHS diterima (lolos ketiga uji): hitung True, artikel True
+  [COCOK] Tabel 7 validasi FHS keparahan pelanggaran (%): hitung 1.673773, artikel 1.67
+  [COCOK] Tabel 7 validasi FHS kerugian kuantil (poin persen): hitung 0.342860, artikel 0.343
+  [COCOK] Tabel 7 validasi FHS + drift pelanggaran: hitung 19, artikel 19
+  [COCOK] Tabel 7 validasi FHS + drift LR_POF: hitung 1.936293, artikel 1.936
+  [COCOK] Tabel 7 validasi FHS + drift p_POF: hitung 0.164072, artikel 0.164
+  [COCOK] Tabel 7 validasi FHS + drift LR_ind: hitung 4.751469, artikel 4.751
+  [COCOK] Tabel 7 validasi FHS + drift p_ind: hitung 0.029273, artikel 0.029
+  [COCOK] Tabel 7 validasi FHS + drift LR_cc: hitung 6.687763, artikel 6.688
+  [COCOK] Tabel 7 validasi FHS + drift p_cc: hitung 0.035300, artikel 0.035
+  [COCOK] Tabel 7 validasi FHS + drift rata-rata VaR (%): hitung 4.492094, artikel 4.49
+  [COCOK] Tabel 7 validasi FHS + drift diterima (lolos ketiga uji): hitung False, artikel False
+  [COCOK] Tabel 7 uji HS pelanggaran: hitung 11, artikel 11
+  [COCOK] Tabel 7 uji HS LR_POF: hitung 0.598897, artikel 0.599
+  [COCOK] Tabel 7 uji HS p_POF: hitung 0.438999, artikel 0.439
+  [COCOK] Tabel 7 uji HS LR_ind: hitung 0.574832, artikel 0.575
+  [COCOK] Tabel 7 uji HS p_ind: hitung 0.448345, artikel 0.448
+  [COCOK] Tabel 7 uji HS LR_cc: hitung 1.173730, artikel 1.174
+  [COCOK] Tabel 7 uji HS p_cc: hitung 0.556068, artikel 0.556
+  [COCOK] Tabel 7 uji HS rata-rata VaR (%): hitung 4.231076, artikel 4.23
+  [COCOK] Tabel 7 uji HS diterima (lolos ketiga uji): hitung True, artikel True
+  [COCOK] Tabel 7 uji HS keparahan pelanggaran (%): hitung 1.987655, artikel 1.99
+  [COCOK] Tabel 7 uji HS kerugian kuantil (poin persen): hitung 0.299394, artikel 0.299
+  [COCOK] Tabel 7 uji HS rata-rata CVaR (%): hitung 6.054247, artikel 6.05
+  [COCOK] Tabel 7 uji FHS pelanggaran: hitung 12, artikel 12
+  [COCOK] Tabel 7 uji FHS LR_POF: hitung 0.231338, artikel 0.231
+  [COCOK] Tabel 7 uji FHS p_POF: hitung 0.630533, artikel 0.631
+  [COCOK] Tabel 7 uji FHS LR_ind: hitung 0.374627, artikel 0.375
+  [COCOK] Tabel 7 uji FHS p_ind: hitung 0.540493, artikel 0.54
+  [COCOK] Tabel 7 uji FHS LR_cc: hitung 0.605965, artikel 0.606
+  [COCOK] Tabel 7 uji FHS p_cc: hitung 0.738612, artikel 0.739
+  [COCOK] Tabel 7 uji FHS rata-rata VaR (%): hitung 4.184487, artikel 4.18
+  [COCOK] Tabel 7 uji FHS diterima (lolos ketiga uji): hitung True, artikel True
+  [COCOK] Tabel 7 uji FHS keparahan pelanggaran (%): hitung 1.949430, artikel 1.95
+  [COCOK] Tabel 7 uji FHS kerugian kuantil (poin persen): hitung 0.302645, artikel 0.303
+  [COCOK] Tabel 7 uji FHS rata-rata CVaR (%): hitung 6.038302, artikel 6.04
+  [COCOK] Tabel 7 uji FHS + drift pelanggaran: hitung 14, artikel 14
+  [COCOK] Tabel 7 uji FHS + drift LR_POF: hitung 0.006868, artikel 0.007
+  [COCOK] Tabel 7 uji FHS + drift p_POF: hitung 0.933953, artikel 0.934
+  [COCOK] Tabel 7 uji FHS + drift LR_ind: hitung 0.111000, artikel 0.111
+  [COCOK] Tabel 7 uji FHS + drift p_ind: hitung 0.739008, artikel 0.739
+  [COCOK] Tabel 7 uji FHS + drift LR_cc: hitung 0.117868, artikel 0.118
+  [COCOK] Tabel 7 uji FHS + drift p_cc: hitung 0.942769, artikel 0.943
+  [COCOK] Tabel 7 uji FHS + drift rata-rata VaR (%): hitung 4.037174, artikel 4.04
+  [COCOK] Tabel 7 uji FHS + drift diterima (lolos ketiga uji): hitung True, artikel True
+  [COCOK] Tabel 7 uji FHS + drift keparahan pelanggaran (%): hitung 1.796425, artikel 1.8
+  [COCOK] Tabel 7 uji FHS + drift kerugian kuantil (poin persen): hitung 0.301691, artikel 0.302
+  [COCOK] Tabel 7 uji FHS + drift rata-rata CVaR (%): hitung 5.890988, artikel 5.89
+
+CATATAN UNTUK NASKAH ARTIKEL
+  - Artikel menulis nilai-p DM dua sisi terbesar 0,959. Nilai tepatnya 0,95848 (BNB/USDT, ensemble vs LSTM), jadi tiga desimalnya 0,958. Selisihnya hanya pembulatan ganda dari 0,9585 dan tidak mengubah kesimpulan.
+
+224 angka diperiksa, 0 berbeda.
+SAMA: kode server menghasilkan angka Tabel 4 sampai 7 artikel.
+ditulis: hasil/risiko_harian_validasi.csv, hasil/tabel_uji_var.csv

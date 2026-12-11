@@ -1,0 +1,31 @@
+# Pustaka Python untuk pemodelan skripsi
+# Di Google Colab hampir semuanya sudah terpasang. Yang belum ada (arch)
+# dipasang otomatis oleh notebook 05.
+#
+# Kalau mau menjalankan di laptop:  pip install -r requirements.txt
+# Versi ditulis sebagai batas bawah. Versi yang benar-benar terpasang
+# dicetak di sel awal notebook 03 dan 05; angka itulah yang ditulis di
+# subbab 3.5.8 naskah.
+
+# --- olah data dan ambil data dari API ---
+pandas>=2.2
+numpy>=1.26
+requests>=2.32
+
+# --- penskalaan fitur dan metrik ---
+scikit-learn>=1.5
+
+# --- model dasar ---
+xgboost>=2.1
+torch>=2.4                 # LSTM dan GRU
+
+# --- model pembanding dan model volatilitas ---
+statsmodels>=0.14          # ARIMA(1,0,1)
+arch>=7.0                  # GARCH(1,1)
+
+# --- uji statistik: DM, Clark-West, binomial, Kupiec, Cronbach ---
+scipy>=1.13
+
+# --- grafik dan rekap Excel ---
+matplotlib>=3.9
+openpyxl>=3.1

@@ -1,0 +1,20 @@
+PERTANYAAN PENELITIAN 2 — tingkat akurasi ensemble
+Pada data uji, MAPE model ensemble rata-rata sebesar 1,951% untuk ketiga pair, dengan rincian BNB/USDT 1,825%, BTC/USDT 1,436%, ETH/USDT 2,591%. Akurasi arah ensemble rata-rata 52,31%.
+Urutan model dari MAPE terkecil: XGBoost (1,948%), Ensemble (1,951%), LSTM (1,953%), Naive (1,954%), GRU (1,956%), ARIMA (1,964%).
+
+PERTANYAAN PENELITIAN 3 — apakah ensemble lebih baik
+Dari 15 pembandingan (5 pembanding untuk 3 pair), ensemble unggul secara signifikan pada 0 pembandingan.
+- Terhadap LSTM (Clark-West): perbedaannya tidak signifikan pada ketiga pair.
+- Terhadap GRU (Clark-West): perbedaannya tidak signifikan pada ketiga pair.
+- Terhadap XGBoost (Clark-West): perbedaannya tidak signifikan pada ketiga pair.
+- Terhadap ARIMA (Diebold-Mariano): perbedaannya tidak signifikan pada ketiga pair.
+- Terhadap Naive (Diebold-Mariano): perbedaannya tidak signifikan pada ketiga pair.
+Akurasi arah ensemble gabungan ketiga pair 52,31% (n = 822, nilai-p 0,0984), sehingga belum berbeda dari tebak koin.
+
+PERTANYAAN PENELITIAN 4 — estimasi risiko dan uji Kupiec
+- HS: rata-rata VaR 95% 4,231% (sekitar Rp4.231.076 untuk portofolio Rp100 juta), CVaR 6,054%, 11 pelanggaran dari 274 hari (4,01%), LR_POF 0,599, lolos uji Kupiec.
+- FHS: rata-rata VaR 95% 4,184% (sekitar Rp4.184.487 untuk portofolio Rp100 juta), CVaR 6,038%, 12 pelanggaran dari 274 hari (4,38%), LR_POF 0,231, lolos uji Kupiec.
+- FHS + drift: rata-rata VaR 95% 4,037% (sekitar Rp4.037.174 untuk portofolio Rp100 juta), CVaR 5,891%, 14 pelanggaran dari 274 hari (5,11%), LR_POF 0,007, lolos uji Kupiec.
+Menurut kriteria subbab 3.11.7, varian yang paling tepat adalah FHS + drift.
+Penyesuaian drift membuat proporsi pelanggaran lebih dekat ke 5 persen dibandingkan FHS tanpa drift.
+Maximum Drawdown portofolio acuan pada data uji -35,26%, dan pada seluruh periode penelitian -73,60%.

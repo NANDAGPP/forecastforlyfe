@@ -1,0 +1,15 @@
+# Pustaka server (VPS). Samakan versi pandas, numpy, scikit-learn, torch, dan
+# xgboost dengan isi hasil/versi_pustaka.txt dari Colab, supaya scaler dan
+# model yang disimpan di Colab terbaca dengan hasil yang sama.
+pandas>=2.2
+numpy>=1.26
+requests>=2.32
+scikit-learn>=1.5
+xgboost>=2.1
+torch>=2.4            # di VPS tanpa GPU: pip install torch --index-url https://download.pytorch.org/whl/cpu
+arch>=7.0
+scipy>=1.13
+sqlalchemy>=2.0
+psycopg[binary]>=3.1  # hanya kalau memakai PostgreSQL
+fastapi>=0.110
+uvicorn>=0.29

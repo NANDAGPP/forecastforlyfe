@@ -1,0 +1,51 @@
+Waktu pemeriksaan : 2026-11-02T10:56:25+00:00
+Commit kode       : 88c3a7e
+Python            : 3.13.18
+pandas            : 2.2.3
+numpy             : 2.1.3
+scikit-learn      : 1.6.1
+torch             : 2.11.0+cpu
+xgboost           : 3.4.1
+arch              : 8.0.0
+scipy             : 1.16.3
+Folder model      : D:\SKRIPSI\backend\model
+HARI_RIWAYAT      : 584 (dihitung otomatis supaya mencakup 2025-04-02)
+
+[10:56:25] pair: ['BTCUSDT', 'ETHUSDT', 'BNBUSDT'], nilai portofolio ilustratif Rp100,000,000
+[10:56:38] data dari api (data-api.binance.vision): 6753 baris OHLCV, 3192 baris sentimen
+[10:56:38] hari data terakhir yang lengkap: 2026-11-01
+[10:56:40] ramalan ensemble terbaru: 3 pair
+[10:56:41] kurs USDT/IDR: 18132.0 (indodax)
+[10:56:41] selesai, tercatat di log_batch sebagai berhasil
+
+RAMALAN
+  dibandingkan: 3288 baris, 2025-04-02 sampai 2025-12-31
+pair     model   
+BNBUSDT  Ensemble    4.417358e-16
+         GRU         2.208260e-16
+         LSTM        2.169182e-16
+         XGBoost     2.209361e-16
+BTCUSDT  Ensemble    4.889935e-11
+         GRU         1.488810e-10
+         LSTM        1.610699e-16
+         XGBoost     1.613381e-16
+ETHUSDT  Ensemble    1.256070e-11
+         GRU         3.725096e-11
+         LSTM        2.472057e-16
+         XGBoost     2.426631e-16
+
+VaR dan pelanggaran
+  VaR HS          : 274 hari, beda terbesar 0.000000000000 poin persen, pelanggaran sistem 11, tabel 11
+  VaR FHS         : 274 hari, beda terbesar 0.000000622464 poin persen, pelanggaran sistem 12, tabel 12
+  VaR FHS + drift : 274 hari, beda terbesar 0.000000622464 poin persen, pelanggaran sistem 14, tabel 14
+
+SYARAT
+  [LOLOS] ramalan, beda relatif terbesar: 1.4888095343158175e-10 (ambang 1e-06)
+  [LOLOS] VaR HS, beda terbesar (poin persen): 1.5987211554602254e-14 (ambang 1e-09)
+  [LOLOS] VaR FHS, beda terbesar (poin persen): 6.224638946505934e-07 (ambang 0.05)
+  [LOLOS] VaR FHS + drift, beda terbesar (poin persen): 6.224638910978797e-07 (ambang 0.05)
+  [LOLOS] pelanggaran HS: sistem 11, tabel 11: 0 (ambang 0)
+  [LOLOS] pelanggaran FHS: sistem 12, tabel 12: 0 (ambang 0)
+  [LOLOS] pelanggaran FHS + drift: sistem 14, tabel 14: 0 (ambang 0)
+
+SAMA: sistem memakai model dan rumus yang sama dengan penelitian.

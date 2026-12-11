@@ -1,0 +1,11 @@
+[Unit]
+Description=Batch harian peramalan dan risiko kripto
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=skripsi
+WorkingDirectory=/opt/skripsi/server
+EnvironmentFile=/opt/skripsi/server/.env
+ExecStart=/opt/skripsi/venv/bin/python -m skripsi_server.batch_harian

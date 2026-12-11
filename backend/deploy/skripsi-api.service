@@ -1,0 +1,18 @@
+[Unit]
+Description=API platform peramalan dan risiko kripto
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+User=skripsi
+WorkingDirectory=/opt/skripsi/server
+EnvironmentFile=/opt/skripsi/server/.env
+# Sengaja satu worker. Untuk 30 responden ini sudah cukup. Cache ticker dan pembatas
+# percobaan login (B1) disimpan di memori proses: dengan dua worker, Binance dipanggil
+# dua kali tiap 60 detik dan batas login berlaku per worker, bukan per surel.
+# --no-access-log: alamat IP termasuk data pengguna, jadi log akses dimatikan. Log galat tetap hidup.
+ExecStart=/opt/skripsi/venv/bin/uvicorn skripsi_server.api:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

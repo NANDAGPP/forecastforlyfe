@@ -1,0 +1,15 @@
+[Unit]
+Description=Antarmuka web Next.js platform peramalan dan risiko kripto
+After=network-online.target skripsi-api.service
+Wants=network-online.target
+
+[Service]
+User=skripsi
+WorkingDirectory=/opt/skripsi/web
+Environment=NODE_ENV=production
+# hanya 127.0.0.1: akses dari luar selalu lewat Nginx
+ExecStart=/usr/local/bin/npm run start -- -H 127.0.0.1 -p 3000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
