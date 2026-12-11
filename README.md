@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Forecastforlyfe
 
-## Getting Started
+A web platform that gives novice crypto traders a next-day price forecast and a daily portfolio loss limit (Value at Risk) for BTC/USDT, ETH/USDT, and BNB/USDT in one place. Built as my undergraduate thesis in Information Systems at Universitas Negeri Surabaya.
 
-First, run the development server:
+**Live demo:** <https://forecatforlyfe-app.vercel.app>
+
+## Paper
+
+The calculation engine implements the method from my paper:
+
+> Pratama, N. G. P., & Utami, A. W. *Cryptocurrency Price Forecasting with A Multi-Model Ensemble and Portfolio Risk Assessment Using Filtered Historical Simulation.* Equivalent: Jurnal Ilmiah Sosial Teknik (SINTA 2). Accepted for Vol. 8 No. 6, 2026.
+
+## How it works
+
+### Forecasting track
+
+- 17 price-level-independent features from daily OHLCV data (Binance) and the Crypto Fear and Greed Index (Alternative.me).
+- Three base models (LSTM, GRU, XGBoost) forecast the next-day percentage price change.
+- An ensemble combines them with inverse-MAPE weights, recomputed daily from the last 30 days.
+- Benchmarks: ARIMA(1,0,1), a naive random walk, and a simple average ensemble.
+
+### Risk track
+
+- Equally weighted portfolio, rebalanced daily, with a 250-day window and 95% confidence.
+- Three VaR variants: historical simulation, filtered historical simulation (FHS) with GARCH(1,1), and FHS with the ensemble's return projection added as drift.
+- CVaR and maximum drawdown are reported alongside VaR.
+- Backtests: Kupiec POF, Christoffersen independence, and conditional coverage. A variant is accepted only if it passes all three.
+
+## Findings
+
+- The ensemble is **not** significantly more accurate than its benchmarks (Diebold-Mariano and Clark-West tests), and behaves almost like a simple average.
+- All three VaR variants pass the Kupiec test in both the test and validation periods.
+- The drift adjustment does not improve VaR consistently. It is closest to the expected violation rate on the test data, but it fails the Christoffersen tests in the validation period.
+
+## Reproducibility
+
+The server code reproduces every figure in Tables 4 to 7 of the paper from the saved research forecasts (224 values checked, 0 mismatches):
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd backend
+python -m skripsi_server.hitung_ulang_artikel
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The output is saved in [`backend/hasil/bukti_rumus_artikel.txt`](backend/hasil/bukti_rumus_artikel.txt). [`backend/skripsi_server/evaluasi.py`](backend/skripsi_server/evaluasi.py) maps each equation in the paper to the function that implements it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Repository layout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | Contents |
+| --- | --- |
+| `/` | Next.js frontend (TypeScript): dashboard, risk calculator, model performance, validation, admin pages |
+| `backend/skripsi_server` | FastAPI service and daily batch: features, model inference, ensemble, risk, backtests |
+| `backend/skrip-skripsi` | Research notebooks: data collection, training, evaluation, risk validation |
+| `backend/hasil` | Research results served by the API |
+| `backend/deploy` | systemd, Nginx, and PostgreSQL setup for a VPS |
 
-## Learn More
+## Running locally
 
-To learn more about Next.js, take a look at the following resources:
+Frontend (Node.js 24):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+npm test
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Backend (Python 3.13):
 
-## Deploy on Vercel
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements-kunci.txt -r requirements-server.txt -r requirements-uji.txt
+python -m skripsi_server.batch_harian          # daily batch: fetch data, forecast, compute risk
+uvicorn skripsi_server.api:app --port 8000     # API
+python -m pytest tests
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Environment variables:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `SESSION_SECRET` is required in production.
+- `SEED_SANDI_SUPER_ADMIN`, `SEED_SANDI_ADMIN`, and `SEED_SANDI_USER` set the initial account passwords. If they are empty, random passwords are generated and printed once in the server log.
+
+VPS deployment is described in [`backend/README_SERVER.md`](backend/README_SERVER.md).
+
+## Disclaimer
+
+All outputs are results of statistical modelling for academic research. They are not investment advice.
