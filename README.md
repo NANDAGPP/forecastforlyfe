@@ -81,6 +81,21 @@ Environment variables:
 
 VPS deployment is described in [`backend/README_SERVER.md`](backend/README_SERVER.md).
 
+## Hosted deployment
+
+| Part | Where | Notes |
+| --- | --- | --- |
+| API | Vercel project `forecastforlyfe-api`, <https://forecastforlyfe-api.vercel.app> | FastAPI from `backend/` (`index.py`, `vercel.json`), Singapore region (`sin1`) because Binance blocks some regions with HTTP 451. Only the API libraries are installed (`backend/requirements.txt`). |
+| Database | Neon PostgreSQL `forecastforlyfe-db`, Singapore | Created from the Vercel Marketplace. `DATABASE_URL` is injected into the API project. |
+| Daily batch | GitHub Actions, [`.github/workflows/batch-harian.yml`](.github/workflows/batch-harian.yml) | Runs at 00:05 UTC. It needs torch and XGBoost, which exceed Vercel's 500 MB Python function limit. Requires the repository secret `DATABASE_URL` (the unpooled Neon URL). |
+
+On Vercel there is no long-running process, so the price ticker refreshes on request (at most once a minute per instance) instead of in a background thread. To redeploy the API:
+
+```bash
+cd backend
+vercel deploy --prod
+```
+
 ## Disclaimer
 
 All outputs are results of statistical modelling for academic research. They are not investment advice.

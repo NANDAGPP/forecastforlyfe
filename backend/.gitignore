@@ -7,3 +7,5 @@ __pycache__/
 .pytest_cache/
 # ditulis saat pengemasan ke server
 KODE_VERSI
+.vercel
+.env*

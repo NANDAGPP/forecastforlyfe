@@ -46,6 +46,10 @@ def panaskan_cache():
 @asynccontextmanager
 async def _masa_hidup(_):
     panaskan_cache()
+    if P.SERVERLESS:
+        # Vercel: tanpa tugas latar, ticker disegarkan saat /api/pairs diminta
+        yield
+        return
     berhenti = ticker.mulai()
     yield
     berhenti.set()
@@ -229,6 +233,8 @@ def daftar_pair():
     r = _ringkasan()
     kurs = _kurs()
     lengkap = [p for p in P.PAIR_PENELITIAN if _model_lengkap(p)]
+    if P.SERVERLESS:
+        ticker.segarkan_bila_basi()
     data = []
     for p in bd.pair_aktif(lengkap):
         if p not in r["pair"]:

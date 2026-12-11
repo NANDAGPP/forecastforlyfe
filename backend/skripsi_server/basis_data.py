@@ -15,7 +15,9 @@ SUMBER_KURS_ASLI = "indodax"
 def mesin():
     global _mesin
     if _mesin is None:
-        _mesin = create_engine(P.DATABASE_URL, future=True)
+        # Neon menutup koneksi yang lama menganggur, jadi koneksi diperiksa sebelum dipakai ulang
+        opsi = {} if P.DATABASE_URL.startswith("sqlite") else {"pool_pre_ping": True}
+        _mesin = create_engine(P.DATABASE_URL, future=True, **opsi)
         if P.DATABASE_URL.startswith("sqlite"):
             _transaksi_sqlite_penuh(_mesin)
         siapkan_tabel()

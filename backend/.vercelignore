@@ -1,0 +1,13 @@
+# Tidak diunggah ke Vercel: lingkungan lokal, basis data lokal, data mentah, notebook, dan uji
+.venv
+.pytest_cache
+__pycache__
+*.db
+.env
+data_server
+data
+skrip-skripsi
+tests
+deploy
+.env*
+.vercel

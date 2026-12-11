@@ -20,9 +20,23 @@ FOLDER_CADANGAN = Path(os.getenv("FOLDER_CADANGAN", AKAR / "data_server"))
 # PRODUKSI=1 di VPS: dokumentasi otomatis API ditutup. Di laptop tetap terbuka.
 PRODUKSI = os.getenv("PRODUKSI") == "1"
 
+# Vercel mengisi VERCEL=1. Di sana tidak ada proses yang hidup terus, jadi ticker
+# disegarkan saat /api/pairs diminta, bukan oleh tugas latar.
+SERVERLESS = bool(os.getenv("VERCEL"))
+
+
+def _url_basis_data(url):
+    """Neon dan penyedia lain memberi alamat postgres:// atau postgresql://, sedangkan
+    SQLAlchemy perlu nama driver. Driver yang dipasang adalah psycopg versi 3."""
+    for awalan in ("postgres://", "postgresql://"):
+        if url.startswith(awalan):
+            return "postgresql+psycopg://" + url[len(awalan):]
+    return url
+
+
 # sqlite dipakai kalau DATABASE_URL tidak diisi. Untuk VPS, isi dengan PostgreSQL:
 #   postgresql+psycopg://user:sandi@localhost:5432/skripsi
-DATABASE_URL = os.getenv("DATABASE_URL") or f"sqlite:///{AKAR / 'skripsi.db'}"
+DATABASE_URL = _url_basis_data(os.getenv("DATABASE_URL") or f"sqlite:///{AKAR / 'skripsi.db'}")
 
 # "api" = ambil dari Binance dan Alternative.me
 # "csv" = baca dari FOLDER_CSV (dipakai untuk uji coba, atau kalau API sedang diblokir)
