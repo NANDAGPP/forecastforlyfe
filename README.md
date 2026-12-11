@@ -85,16 +85,14 @@ VPS deployment is described in [`backend/README_SERVER.md`](backend/README_SERVE
 
 | Part | Where | Notes |
 | --- | --- | --- |
-| API | Vercel project `forecastforlyfe-api`, <https://forecastforlyfe-api.vercel.app> | FastAPI from `backend/` (`index.py`, `vercel.json`), Singapore region (`sin1`) because Binance blocks some regions with HTTP 451. Only the API libraries are installed (`backend/requirements.txt`). |
+| Frontend | Vercel project `forecatforlyfe-app`, <https://forecatforlyfe-app.vercel.app> | Next.js from the repository root. `API_BACKEND_URL` sends the data routes under `/api/*` to the API, and `NEXT_PUBLIC_SAMPLE_MODE=false` turns on real data and route guards. |
+| API | Vercel project `forecastforlyfe-api`, <https://forecastforlyfe-api.vercel.app> | FastAPI with root directory `backend/` (`index.py`, `vercel.json`), Singapore region (`sin1`) because Binance blocks some regions with HTTP 451. Only the API libraries are installed (`backend/requirements.txt`). |
 | Database | Neon PostgreSQL `forecastforlyfe-db`, Singapore | Created from the Vercel Marketplace. `DATABASE_URL` is injected into the API project. |
 | Daily batch | GitHub Actions, [`.github/workflows/batch-harian.yml`](.github/workflows/batch-harian.yml) | Runs at 00:05 UTC. It needs torch and XGBoost, which exceed Vercel's 500 MB Python function limit. Requires the repository secret `DATABASE_URL` (the unpooled Neon URL). |
 
-On Vercel there is no long-running process, so the price ticker refreshes on request (at most once a minute per instance) instead of in a background thread. To redeploy the API:
+Both Vercel projects are connected to this repository, so a push to `main` deploys them. The API skips the build when nothing under `backend/` changed (`ignoreCommand` in `backend/vercel.json`).
 
-```bash
-cd backend
-vercel deploy --prod
-```
+On Vercel there is no long-running process, so the price ticker refreshes on request (at most once a minute per instance) instead of in a background thread.
 
 ## Disclaimer
 
