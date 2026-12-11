@@ -1,0 +1,5 @@
+# Proyek frontend di Vercel hanya butuh Next.js. Backend punya proyek Vercel sendiri
+# (backend/, forecastforlyfe-api) dan batch harian berjalan di GitHub Actions.
+backend
+.github
+.env*
