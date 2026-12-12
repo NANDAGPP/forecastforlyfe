@@ -1,99 +1,164 @@
 # Forecastforlyfe
 
-A web platform that gives novice crypto traders a next-day price forecast and a daily portfolio loss limit (Value at Risk) for BTC/USDT, ETH/USDT, and BNB/USDT in one place. Built as my undergraduate thesis in Information Systems at Universitas Negeri Surabaya.
+A web application that publishes next-day price forecasts and daily portfolio risk estimates (Value at Risk) for BTC/USDT, ETH/USDT, and BNB/USDT. It is my undergraduate thesis project in Information Systems at Universitas Negeri Surabaya, Indonesia.
 
-**Live demo:** <https://forecatforlyfe-app.vercel.app>
+- **Live application:** <https://forecatforlyfe-app.vercel.app> (interface in Indonesian)
+- **Stack:** Next.js 16, React 19, TypeScript, FastAPI, PyTorch, XGBoost, PostgreSQL
 
-## Paper
+![Dashboard with the forecast and risk estimates](docs/images/dashboard.png)
 
-The calculation engine implements the method from my paper:
+## Overview
 
-> Pratama, N. G. P., & Utami, A. W. *Cryptocurrency Price Forecasting with A Multi-Model Ensemble and Portfolio Risk Assessment Using Filtered Historical Simulation.* Equivalent: Jurnal Ilmiah Sosial Teknik (SINTA 2). Accepted for Vol. 8 No. 6, 2026.
+The project has three parts:
 
-## How it works
+1. **Research.** Notebooks that collect data, train the models, and evaluate forecasts and risk estimates on held-out periods.
+2. **Batch and API.** A Python service that runs the trained models on new data, stores the results, and serves them over HTTP.
+3. **Web interface.** A Next.js application for readers without a quantitative background. It includes a dashboard, a portfolio risk calculator, and pages that show how the models performed in testing.
 
-### Forecasting track
+The evaluation found no statistically significant accuracy gain over a naive benchmark. The interface and this document report that result as it is; see [Results](#results).
 
-- 17 price-level-independent features from daily OHLCV data (Binance) and the Crypto Fear and Greed Index (Alternative.me).
-- Three base models (LSTM, GRU, XGBoost) forecast the next-day percentage price change.
-- An ensemble combines them with inverse-MAPE weights, recomputed daily from the last 30 days.
-- Benchmarks: ARIMA(1,0,1), a naive random walk, and a simple average ensemble.
+## Architecture
 
-### Risk track
+```mermaid
+flowchart LR
+    binance[Binance OHLCV] --> batch
+    fng[Fear and Greed Index] --> batch
+    batch["Daily batch<br/>GitHub Actions"] --> db[("PostgreSQL<br/>Neon")]
+    db --> api["FastAPI<br/>Vercel, Singapore"]
+    api --> web["Next.js<br/>Vercel"]
+    web --> user([Browser])
+```
 
-- Equally weighted portfolio, rebalanced daily, with a 250-day window and 95% confidence.
-- Three VaR variants: historical simulation, filtered historical simulation (FHS) with GARCH(1,1), and FHS with the ensemble's return projection added as drift.
-- CVaR and maximum drawdown are reported alongside VaR.
-- Backtests: Kupiec POF, Christoffersen independence, and conditional coverage. A variant is accepted only if it passes all three.
+| Component | Design decision |
+| --- | --- |
+| Daily batch | Runs outside the API because PyTorch and XGBoost exceed the 500 MB limit for Python functions on Vercel. Each run is saved in a single transaction, so a failed run leaves the previous results intact. |
+| API | Reads stored results and does not load the models. Two things happen on request: the portfolio risk calculation and a price refresh from Binance, at most once a minute per instance. |
+| Frontend | Forwards data requests to the API through a rewrite, so the browser uses a single origin. If the batch is late, the interface shows the date of the latest available data. |
 
-## Findings
+The same code also runs on a single Linux server with systemd and Nginx. See [`backend/README_SERVER.md`](backend/README_SERVER.md) (in Indonesian).
 
-- The ensemble is **not** significantly more accurate than its benchmarks (Diebold-Mariano and Clark-West tests), and behaves almost like a simple average.
-- All three VaR variants pass the Kupiec test in both the test and validation periods.
-- The drift adjustment does not improve VaR consistently. It is closest to the expected violation rate on the test data, but it fails the Christoffersen tests in the validation period.
+## Method
 
-## Reproducibility
+**Forecasting.** LSTM, GRU, and XGBoost each predict the next-day percentage price change from 17 features derived from daily OHLCV data and the Crypto Fear and Greed Index. The ensemble weights each model by the inverse of its MAPE over the previous 30 days. The benchmarks are ARIMA(1,0,1) and a naive random walk.
 
-The server code reproduces every figure in Tables 4 to 7 of the paper from the saved research forecasts (224 values checked, 0 mismatches):
+**Risk.** One-day 95% VaR and CVaR are estimated for an equally weighted portfolio over a 250-day window, using three variants:
+
+- historical simulation (HS)
+- filtered historical simulation with GARCH(1,1) volatility (FHS)
+- FHS with the ensemble's projected return added as drift (FHS + drift)
+
+**Evaluation.** Training data ends on 1 July 2024. The validation period runs from 2 July 2024 to 1 April 2025, and the test period from 2 April to 31 December 2025, with 274 days in each.
+
+## Results
+
+### Forecast accuracy, test period
+
+| Pair | Ensemble MAPE | Naive MAPE | Ensemble directional accuracy |
+| --- | ---: | ---: | ---: |
+| BTC/USDT | 1.436% | 1.436% | 49.3% |
+| ETH/USDT | 2.591% | 2.594% | 51.8% |
+| BNB/USDT | 1.825% | 1.832% | 55.8% |
+
+- None of the 15 pairwise comparisons (Diebold-Mariano and Clark-West) shows a significant difference between the ensemble and another model at the 5% level.
+- Pooled directional accuracy is 52.3% (n = 822, p = 0.098), which is not distinguishable from chance at the 5% level. BNB/USDT alone gives p = 0.030, without correction for multiple comparisons.
+
+### VaR backtests
+
+With 274 days and a 95% confidence level, about 13.7 violations are expected.
+
+| Variant | Violations, validation | Violations, test | Kupiec | Christoffersen independence |
+| --- | ---: | ---: | --- | --- |
+| HS | 18 | 11 | Passes both periods | Passes both periods |
+| FHS | 18 | 12 | Passes both periods | Passes both periods |
+| FHS + drift | 19 | 14 | Passes both periods | Fails in validation (p = 0.029) |
+
+FHS + drift is closest to the expected count in the test period, but its validation violations are clustered. The drift adjustment therefore does not give a consistent improvement.
+
+The underlying figures are in [`backend/hasil`](backend/hasil).
+
+## Reproducing the paper's figures
+
+The following command recomputes Tables 4 to 7 of the paper from the saved research forecasts and compares each value with the one in the paper. The recorded run checked 224 values and found no differences ([output](backend/hasil/bukti_rumus_artikel.txt)).
 
 ```bash
 cd backend
 python -m skripsi_server.hitung_ulang_artikel
 ```
 
-The output is saved in [`backend/hasil/bukti_rumus_artikel.txt`](backend/hasil/bukti_rumus_artikel.txt). [`backend/skripsi_server/evaluasi.py`](backend/skripsi_server/evaluasi.py) maps each equation in the paper to the function that implements it.
-
-## Repository layout
-
-| Path | Contents |
-| --- | --- |
-| `/` | Next.js frontend (TypeScript): dashboard, risk calculator, model performance, validation, admin pages |
-| `backend/skripsi_server` | FastAPI service and daily batch: features, model inference, ensemble, risk, backtests |
-| `backend/skrip-skripsi` | Research notebooks: data collection, training, evaluation, risk validation |
-| `backend/hasil` | Research results served by the API |
-| `backend/deploy` | systemd, Nginx, and PostgreSQL setup for a VPS |
+This verifies the evaluation and risk calculations. It does not retrain the models.
 
 ## Running locally
 
-Frontend (Node.js 24):
+Requirements: Node.js 24 and Python 3.13. On macOS, XGBoost also needs OpenMP (`brew install libomp`).
 
-```bash
-npm install
-npm run dev
-npm test
-```
-
-Backend (Python 3.13):
+**API**
 
 ```bash
 cd backend
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-kunci.txt -r requirements-server.txt -r requirements-uji.txt
-python -m skripsi_server.batch_harian          # daily batch: fetch data, forecast, compute risk
-uvicorn skripsi_server.api:app --port 8000     # API
-python -m pytest tests
+pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+  -r requirements-kunci.txt -r requirements-server.txt -r requirements-uji.txt
+python -m skripsi_server.batch_harian        # downloads data and fills a local SQLite database
+uvicorn skripsi_server.api:app --port 8000   # API documentation at http://localhost:8000/docs
 ```
 
-Environment variables:
+`requirements-kunci.txt` pins the CPU build of PyTorch for Linux and Windows. On macOS, replace `torch==2.11.0+cpu` with `torch==2.11.0`.
 
-- `SESSION_SECRET` is required in production.
-- `SEED_SANDI_SUPER_ADMIN`, `SEED_SANDI_ADMIN`, and `SEED_SANDI_USER` set the initial account passwords. If they are empty, random passwords are generated and printed once in the server log.
+**Frontend**, in a second terminal:
 
-VPS deployment is described in [`backend/README_SERVER.md`](backend/README_SERVER.md).
+```bash
+npm install
+NEXT_PUBLIC_SAMPLE_MODE=false npm run dev    # http://localhost:3000
+```
 
-## Hosted deployment
+Without `NEXT_PUBLIC_SAMPLE_MODE=false`, the frontend uses built-in sample data and does not need the API.
 
-| Part | Where | Notes |
+**Tests**
+
+```bash
+npm test                                     # frontend, Vitest
+cd backend && python -m pytest tests         # API, batch, and risk calculations
+```
+
+### Environment variables
+
+| Variable | Used by | Purpose |
 | --- | --- | --- |
-| Frontend | Vercel project `forecatforlyfe-app`, <https://forecatforlyfe-app.vercel.app> | Next.js from the repository root. `API_BACKEND_URL` sends the data routes under `/api/*` to the API, and `NEXT_PUBLIC_SAMPLE_MODE=false` turns on real data and route guards. |
-| API | Vercel project `forecastforlyfe-api`, <https://forecastforlyfe-api.vercel.app> | FastAPI with root directory `backend/` (`index.py`, `vercel.json`), Singapore region (`sin1`) because Binance blocks some regions with HTTP 451. Only the API libraries are installed (`backend/requirements.txt`). |
-| Database | Neon PostgreSQL `forecastforlyfe-db`, Singapore | Created from the Vercel Marketplace. `DATABASE_URL` is injected into the API project. |
-| Daily batch | GitHub Actions, [`.github/workflows/batch-harian.yml`](.github/workflows/batch-harian.yml) | Runs at 00:05 UTC. It needs torch and XGBoost, which exceed Vercel's 500 MB Python function limit. Requires the repository secret `DATABASE_URL` (the unpooled Neon URL). |
+| `DATABASE_URL` | API, batch | PostgreSQL connection string. SQLite is used when it is empty. |
+| `API_BACKEND_URL` | Frontend build | Address of the API in production. |
+| `NEXT_PUBLIC_SAMPLE_MODE` | Frontend build | Set to `false` to use real data and enable route protection. |
+| `SESSION_SECRET` | Frontend | Signs session tokens. Required in production. |
+| `SEED_SANDI_SUPER_ADMIN`, `SEED_SANDI_ADMIN`, `SEED_SANDI_USER` | Frontend | Initial account passwords. Random values are generated and logged when they are empty. |
 
-Both Vercel projects are connected to this repository, so a push to `main` deploys them. The API skips the build when nothing under `backend/` changed (`ignoreCommand` in `backend/vercel.json`).
+## Repository structure
 
-On Vercel there is no long-running process, so the price ticker refreshes on request (at most once a minute per instance) instead of in a background thread.
+| Path | Contents |
+| --- | --- |
+| `app/`, `components/`, `lib/` | Next.js application |
+| `__tests__/` | Frontend tests |
+| `backend/skripsi_server/` | API, daily batch, feature engineering, model inference, risk, and evaluation |
+| `backend/skrip-skripsi/` | Research notebooks, from data collection to evaluation |
+| `backend/model/`, `backend/hasil/` | Trained models and research results |
+| `backend/tests/` | Backend tests |
+| `.github/workflows/` | Scheduled daily batch |
+
+Code identifiers and comments are in Indonesian. Common terms: *ramalan* (forecast), *risiko* (risk), *bobot* (weight), *kurs* (exchange rate), *hasil* (results), *galat* (error), *uji* (test).
+
+## Limitations
+
+- The models use daily data for three pairs and are not retrained automatically.
+- The admin console is a prototype. Login, sessions, and role-based access work, but batch status, pair management, account management, configuration, the activity log, and the retraining button use placeholder data and are not connected to the API.
+- On Vercel, account data is kept in temporary storage and returns to its initial state when an instance restarts.
+- Estimates of loss describe historical behaviour. Actual losses can exceed the VaR figure.
+
+## Publication
+
+Pratama, N. G. P., & Utami, A. W. "Cryptocurrency Price Forecasting with A Multi-Model Ensemble and Portfolio Risk Assessment Using Filtered Historical Simulation." *Equivalent: Jurnal Ilmiah Sosial Teknik*, 8(6), 2026. Accepted for publication. The journal is indexed in SINTA 2, Indonesia's national journal accreditation system.
 
 ## Disclaimer
 
-All outputs are results of statistical modelling for academic research. They are not investment advice.
+This project is academic research. Its outputs are not investment advice.
+
+## Author
+
+Nanda Gustisyah Putra Pratama, [github.com/NANDAGPP](https://github.com/NANDAGPP)

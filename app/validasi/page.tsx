@@ -60,9 +60,6 @@ export default function ValidasiPage() {
 
         <div className={styles.container}>
           <Reveal order={1} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 16, marginBottom: 34 }}>
-            <span style={{ font: "400 12px 'IBM Plex Mono',monospace", letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ink3)' }}>
-              Artboard 7
-            </span>
             <h1 className={styles.heading}>Apakah batas kerugian yang dihitung dapat diandalkan?</h1>
             <p style={{ margin: 0, maxWidth: 700, font: "400 15.5px/1.65 'IBM Plex Sans',sans-serif", color: 'var(--ink2)', textWrap: 'pretty' }}>
               Uji Kupiec memeriksa apakah jumlah hari yang kerugiannya melampaui batas sesuai dengan yang diharapkan.

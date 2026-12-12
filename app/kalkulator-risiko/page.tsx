@@ -169,9 +169,6 @@ function IsiKalkulator({ ASSETS, tanggalData, dariCadangan }: { ASSETS: AsetKalk
         <div className={styles.container}>
           <KeteranganData tanggalData={tanggalData} dariCadangan={dariCadangan} />
           <Reveal order={1} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 16, marginBottom: 38 }}>
-            <span style={{ font: "400 12px 'IBM Plex Mono',monospace", letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ink3)' }}>
-              Artboard 3
-            </span>
             <h1 className={styles.heading}>Berapa besar kerugian yang mungkin Anda tanggung?</h1>
             <p style={{ margin: 0, maxWidth: 660, font: "400 15.5px/1.65 'IBM Plex Sans',sans-serif", color: 'var(--ink2)', textWrap: 'pretty' }}>
               Masukkan jumlah kepemilikan Anda. Ketiga ukuran risiko dihitung ulang dalam Rupiah, memakai simulasi historis atas {hari} hari

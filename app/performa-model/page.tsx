@@ -137,9 +137,6 @@ export default function PerformaModelPage() {
 
         <div className={styles.container}>
           <Reveal order={1} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 16, marginBottom: 34 }}>
-            <span style={{ font: "400 12px 'IBM Plex Mono',monospace", letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ink3)' }}>
-              Artboard 5
-            </span>
             <h1 className={styles.heading}>Seberapa sering model ini benar?</h1>
             <p style={{ margin: 0, maxWidth: 680, font: "400 15.5px/1.65 'IBM Plex Sans',sans-serif", color: 'var(--ink2)', textWrap: 'pretty' }}>
               Hasil pengujian pada {dp ? dp.periode.hari : 180} hari{dp?.periode.mulai ? ` (${tanggalPanjang(dp.periode.mulai)} sampai ${tanggalPanjang(dp.periode.selesai as string)})` : ' terakhir'} yang tidak dipakai saat melatih model. Semua angka di halaman ini adalah catatan masa
