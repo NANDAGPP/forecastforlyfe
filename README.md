@@ -1,13 +1,31 @@
+<div align="center">
+
+<img src="public/logo.png" alt="" width="84">
+
 # Forecastforlyfe
 
-Forecastforlyfe is a web application that displays next-day price forecasts and one-day portfolio risk estimates (Value at Risk) for BTC/USDT, ETH/USDT, and BNB/USDT. I built it for my undergraduate thesis in Information Systems at Universitas Negeri Surabaya, Indonesia.
+Next-day price forecasts and one-day portfolio risk estimates for BTC/USDT, ETH/USDT, and BNB/USDT
 
-In testing, the ensemble model was not significantly more accurate than a naive benchmark. See [Results](#results).
+[**Live application**](https://forecatforlyfe-app.vercel.app) &nbsp;·&nbsp; [Results](#results) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Run locally](#running-locally)
 
-- **Live application:** <https://forecatforlyfe-app.vercel.app> (interface in Indonesian)
-- **Stack:** Next.js 16, React 19, TypeScript, FastAPI, PyTorch, XGBoost, PostgreSQL
+![Next.js 16](https://img.shields.io/badge/Next.js-16-1f2937)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-1f2937)
+![Python 3.13](https://img.shields.io/badge/Python-3.13-1f2937)
+![FastAPI](https://img.shields.io/badge/FastAPI-1f2937)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.11-1f2937)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-1f2937)
+
+</div>
+
+I built Forecastforlyfe for my undergraduate thesis in Information Systems at Universitas Negeri Surabaya, Indonesia. It covers the full path from data collection and model training to a deployed web application. The interface is in Indonesian.
+
+In testing, the ensemble model was not significantly more accurate than a naive benchmark. All three Value at Risk (VaR) variants passed the Kupiec test in both evaluation periods, but one of them failed a test for clustered violations. See [Results](#results).
 
 ![Dashboard with the forecast and risk estimates](docs/images/dashboard.png)
+
+| Portfolio risk calculator | VaR validation |
+| :---: | :---: |
+| ![Risk calculator with loss estimates and a return histogram](docs/images/calculator.png) | ![Validation page with Kupiec test results](docs/images/validation.png) |
 
 ## Overview
 
@@ -64,7 +82,12 @@ The same code also runs on a single Linux server with systemd and Nginx. See [`b
 
 ### VaR backtests
 
-With 274 days and a 95% confidence level, about 13.7 violations are expected.
+A violation is a day on which the portfolio lost more than its VaR limit. With 274 days and a 95% confidence level, about 13.7 violations are expected.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/var-backtest-dark.svg">
+  <img src="docs/images/var-backtest-light.svg" alt="Daily portfolio returns in the test period with the VaR limit. Losses exceeded the limit on 14 of 274 days." width="100%">
+</picture>
 
 | Variant | Violations, validation | Violations, test | Kupiec | Christoffersen independence |
 | --- | ---: | ---: | --- | --- |
@@ -74,7 +97,7 @@ With 274 days and a 95% confidence level, about 13.7 violations are expected.
 
 FHS + drift is closest to the expected count in the test period, but its validation violations are clustered. The drift adjustment did not give a consistent improvement across the two periods.
 
-The underlying figures are in [`backend/hasil`](backend/hasil).
+The underlying figures are in [`backend/hasil`](backend/hasil). The chart is drawn from them by [`docs/plot_var_backtest.py`](docs/plot_var_backtest.py).
 
 ## Reproducing the paper's figures
 
@@ -120,7 +143,8 @@ npm test                                     # frontend, Vitest
 cd backend && python -m pytest tests         # API, batch, and risk calculations
 ```
 
-### Environment variables
+<details>
+<summary><b>Environment variables</b></summary>
 
 | Variable | Used by | Purpose |
 | --- | --- | --- |
@@ -129,6 +153,8 @@ cd backend && python -m pytest tests         # API, batch, and risk calculations
 | `NEXT_PUBLIC_SAMPLE_MODE` | Frontend build | Set to `false` to use real data and enable route protection. |
 | `SESSION_SECRET` | Frontend | Signs session tokens. Required in production. |
 | `SEED_SANDI_SUPER_ADMIN`, `SEED_SANDI_ADMIN`, `SEED_SANDI_USER` | Frontend | Initial account passwords. Random values are generated and logged when they are empty. |
+
+</details>
 
 ## Repository structure
 
@@ -147,6 +173,7 @@ Code identifiers and comments are in Indonesian. Common terms: *ramalan* (foreca
 ## Limitations
 
 - The models use daily data for three pairs and are not retrained automatically.
+- The performance page does not yet show the daily forecast series or the error distribution, because the API does not provide them.
 - The admin console is a prototype. Login, sessions, and role-based access work, but batch status, pair management, account management, configuration, the activity log, and the retraining button use placeholder data and are not connected to the API.
 - On Vercel, account data is kept in temporary storage and returns to its initial state when an instance restarts.
 - Estimates of loss describe historical behaviour. Actual losses can exceed the VaR figure.
