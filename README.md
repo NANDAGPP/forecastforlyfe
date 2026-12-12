@@ -1,6 +1,8 @@
 # Forecastforlyfe
 
-A web application that publishes next-day price forecasts and daily portfolio risk estimates (Value at Risk) for BTC/USDT, ETH/USDT, and BNB/USDT. It is my undergraduate thesis project in Information Systems at Universitas Negeri Surabaya, Indonesia.
+Forecastforlyfe is a web application that displays next-day price forecasts and one-day portfolio risk estimates (Value at Risk) for BTC/USDT, ETH/USDT, and BNB/USDT. I built it for my undergraduate thesis in Information Systems at Universitas Negeri Surabaya, Indonesia.
+
+In testing, the ensemble model was not significantly more accurate than a naive benchmark. See [Results](#results).
 
 - **Live application:** <https://forecatforlyfe-app.vercel.app> (interface in Indonesian)
 - **Stack:** Next.js 16, React 19, TypeScript, FastAPI, PyTorch, XGBoost, PostgreSQL
@@ -14,8 +16,6 @@ The project has three parts:
 1. **Research.** Notebooks that collect data, train the models, and evaluate forecasts and risk estimates on held-out periods.
 2. **Batch and API.** A Python service that runs the trained models on new data, stores the results, and serves them over HTTP.
 3. **Web interface.** A Next.js application for readers without a quantitative background. It includes a dashboard, a portfolio risk calculator, and pages that show how the models performed in testing.
-
-The evaluation found no statistically significant accuracy gain over a naive benchmark. The interface and this document report that result as it is; see [Results](#results).
 
 ## Architecture
 
@@ -31,7 +31,7 @@ flowchart LR
 
 | Component | Design decision |
 | --- | --- |
-| Daily batch | Runs outside the API because PyTorch and XGBoost exceed the 500 MB limit for Python functions on Vercel. Each run is saved in a single transaction, so a failed run leaves the previous results intact. |
+| Daily batch | A scheduled GitHub Actions workflow that requires the `DATABASE_URL` repository secret. It runs outside the API because PyTorch and XGBoost exceed the 500 MB limit for Python functions on Vercel. Each run is saved in a single transaction, so a failed run leaves the previous results intact. |
 | API | Reads stored results and does not load the models. Two things happen on request: the portfolio risk calculation and a price refresh from Binance, at most once a minute per instance. |
 | Frontend | Forwards data requests to the API through a rewrite, so the browser uses a single origin. If the batch is late, the interface shows the date of the latest available data. |
 
@@ -72,7 +72,7 @@ With 274 days and a 95% confidence level, about 13.7 violations are expected.
 | FHS | 18 | 12 | Passes both periods | Passes both periods |
 | FHS + drift | 19 | 14 | Passes both periods | Fails in validation (p = 0.029) |
 
-FHS + drift is closest to the expected count in the test period, but its validation violations are clustered. The drift adjustment therefore does not give a consistent improvement.
+FHS + drift is closest to the expected count in the test period, but its validation violations are clustered. The drift adjustment did not give a consistent improvement across the two periods.
 
 The underlying figures are in [`backend/hasil`](backend/hasil).
 
@@ -99,7 +99,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install --extra-index-url https://download.pytorch.org/whl/cpu \
   -r requirements-kunci.txt -r requirements-server.txt -r requirements-uji.txt
 python -m skripsi_server.batch_harian        # downloads data and fills a local SQLite database
-uvicorn skripsi_server.api:app --port 8000   # API documentation at http://localhost:8000/docs
+uvicorn skripsi_server.api:app --port 8000   # API docs at http://localhost:8000/docs
 ```
 
 `requirements-kunci.txt` pins the CPU build of PyTorch for Linux and Windows. On macOS, replace `torch==2.11.0+cpu` with `torch==2.11.0`.
