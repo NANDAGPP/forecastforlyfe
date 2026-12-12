@@ -1,11 +1,13 @@
 import '@testing-library/jest-dom/vitest';
+import { tmpdir } from 'node:os';
+import { vi } from 'vitest';
 
 // sandi awal khusus pengujian, dipakai seed.ts dan __tests__/unit/db.test.ts
 process.env.SEED_SANDI_SUPER_ADMIN ??= 'uji-super-admin';
 process.env.SEED_SANDI_ADMIN ??= 'uji-admin';
 process.env.SEED_SANDI_USER ??= 'uji-user';
 // basis data sementara per proses pengujian
-process.env.FFL_DB_PATH ??= `${require('node:os').tmpdir()}/ffl-uji-${process.pid}.db`;
+process.env.FFL_DB_PATH ??= `${tmpdir()}/ffl-uji-${process.pid}.db`;
 
 // Polyfill window.matchMedia for JSDOM
 Object.defineProperty(window, 'matchMedia', {
@@ -35,7 +37,6 @@ window.HTMLMediaElement.prototype.play = () => Promise.resolve();
 window.HTMLMediaElement.prototype.pause = () => {};
 
 // Mock next/navigation for JSDOM
-import { vi } from 'vitest';
 vi.mock('next/navigation', () => ({
   usePathname: () => '/',
   useRouter: () => ({

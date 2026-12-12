@@ -6,7 +6,7 @@ jadi tidak boleh ikut dihitung.
 """
 import math
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, UTC
 
 import pandas as pd
 import requests
@@ -46,14 +46,14 @@ def _host_hidup():
 
 def hari_terakhir_lengkap():
     """Tanggal candle harian terakhir yang sudah ditutup (kemarin, UTC)."""
-    return (datetime.now(timezone.utc) - timedelta(days=1)).date()
+    return (datetime.now(UTC) - timedelta(days=1)).date()
 
 
 def ambil_ohlcv(pair, host, sampai):
     mulai_ms = int(datetime.strptime(P.TANGGAL_MULAI_UNDUH, "%Y-%m-%d")
-                   .replace(tzinfo=timezone.utc).timestamp() * 1000)
+                   .replace(tzinfo=UTC).timestamp() * 1000)
     selesai_ms = int(datetime.combine(sampai, datetime.min.time())
-                     .replace(tzinfo=timezone.utc).timestamp() * 1000) + 86_399_000
+                     .replace(tzinfo=UTC).timestamp() * 1000) + 86_399_000
     semua, kursor = [], mulai_ms
     while kursor <= selesai_ms:
         data = _minta(f"https://{host}/api/v3/klines",

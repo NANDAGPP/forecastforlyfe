@@ -117,7 +117,7 @@ export default function SuperAdminPage() {
       const dataAktor = await getAktorSaatIni();
       setAktor(dataAktor);
     } catch {
-      // Abaikan jika auth gagal pada mode contoh
+      // Nama aktor hanya untuk tampilan. Akses tetap dijaga proxy.ts
     }
 
     try {

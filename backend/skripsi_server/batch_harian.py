@@ -15,7 +15,7 @@ Cara menjalankan:  python -m skripsi_server.batch_harian
 """
 import sys
 import traceback
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 
 import numpy as np
 import pandas as pd
@@ -28,7 +28,7 @@ TANGGAL_MULAI_PENELITIAN = pd.Timestamp("2021-01-01")
 
 
 def _log(pesan):
-    print(f"[{datetime.now(timezone.utc):%H:%M:%S}] {pesan}", flush=True)
+    print(f"[{datetime.now(UTC):%H:%M:%S}] {pesan}", flush=True)
 
 
 def tentukan_kurs():
@@ -70,7 +70,7 @@ def simpan_hasil(h):
 
 
 def jalankan():
-    mulai = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    mulai = datetime.now(UTC).isoformat(timespec="seconds")
     sumber, tanggal_data = None, None
     try:
         tersedia = model_dasar.pair_tersedia()
@@ -160,7 +160,7 @@ def jalankan():
         # ringkasan untuk dasbor
         ringkasan = {"tanggal_data": tanggal_data,
                      "tanggal_target": (T + pd.Timedelta(days=1)).strftime("%Y-%m-%d"),
-                     "dibuat": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                     "dibuat": datetime.now(UTC).isoformat(timespec="seconds"),
                      "sumber": sumber, "pair": {}}
         for p in pairs:
             e_p = ens[ens["pair"] == p].set_index("tanggal")

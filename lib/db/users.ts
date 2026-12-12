@@ -92,46 +92,6 @@ export function createUser(params: {
   };
 }
 
-export function updateUser(
-  id: string,
-  updates: Partial<{
-    name: string;
-    email: string;
-    password?: string;
-    role?: UserRole;
-    is_active?: number;
-  }>
-): SafeUser | null {
-  const db = getDb();
-  const existing = getUserById(id);
-  if (!existing) return null;
-
-  const now = new Date().toISOString();
-  const name = updates.name !== undefined ? updates.name.trim() : existing.name;
-  const email = updates.email !== undefined ? updates.email.trim().toLowerCase() : existing.email;
-  const role = updates.role !== undefined ? updates.role : existing.role;
-  const is_active = updates.is_active !== undefined ? updates.is_active : existing.is_active;
-  const password_hash = updates.password ? hashPassword(updates.password) : existing.password_hash;
-
-  const stmt = db.prepare(
-    `UPDATE users
-     SET name = ?, email = ?, password_hash = ?, role = ?, is_active = ?, updated_at = ?
-     WHERE id = ?`
-  );
-
-  stmt.run(name, email, password_hash, role, is_active, now, id);
-
-  return {
-    id,
-    name,
-    email,
-    role,
-    is_active,
-    created_at: existing.created_at,
-    updated_at: now,
-  };
-}
-
 export function toggleUserStatus(id: string): { is_active: number } | null {
   const user = getUserById(id);
   if (!user) return null;
@@ -156,19 +116,4 @@ export function listUsers(roleFilter?: UserRole | 'ALL'): SafeUser[] {
   }
   const stmt = db.prepare('SELECT id, name, email, role, is_active, created_at, updated_at FROM users ORDER BY created_at DESC');
   return stmt.all() as SafeUser[];
-}
-
-export function countUsersStats() {
-  const db = getDb();
-  const totalUsers = (db.prepare("SELECT COUNT(*) as count FROM users WHERE role = 'USER'").get() as { count: number }).count;
-  const activeUsers = (db.prepare("SELECT COUNT(*) as count FROM users WHERE role = 'USER' AND is_active = 1").get() as { count: number }).count;
-  const totalAdmins = (db.prepare("SELECT COUNT(*) as count FROM users WHERE role IN ('ADMIN', 'SUPER_ADMIN')").get() as { count: number }).count;
-  const activeAdmins = (db.prepare("SELECT COUNT(*) as count FROM users WHERE role IN ('ADMIN', 'SUPER_ADMIN') AND is_active = 1").get() as { count: number }).count;
-
-  return {
-    totalUsers,
-    activeUsers,
-    totalAdmins,
-    activeAdmins,
-  };
 }

@@ -22,7 +22,7 @@ import platform
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from pathlib import Path
 
 import pandas as pd
@@ -122,7 +122,7 @@ def _cetak_lingkungan():
     import sklearn
     import torch
     import xgboost
-    print(f"Waktu pemeriksaan : {datetime.now(timezone.utc).isoformat(timespec='seconds')}")
+    print(f"Waktu pemeriksaan : {datetime.now(UTC).isoformat(timespec='seconds')}")
     print(f"Commit kode       : {commit_kode()}")
     print(f"Python            : {platform.python_version()}")
     print(f"pandas            : {pd.__version__}")
@@ -143,7 +143,7 @@ def main():
             return 1
 
     _cetak_lingkungan()
-    P.HARI_RIWAYAT = hari_riwayat_perlu(datetime.now(timezone.utc).date())
+    P.HARI_RIWAYAT = hari_riwayat_perlu(datetime.now(UTC).date())
     print(f"HARI_RIWAYAT      : {P.HARI_RIWAYAT} (dihitung otomatis supaya mencakup {AWAL_UJI.date()})\n")
 
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:

@@ -17,7 +17,7 @@ hanya saat itu berkas berikut ditulis ke hasil/:
 Jalankan:  python -m skripsi_server.hitung_ulang_artikel > hasil/bukti_rumus_artikel.txt
 """
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 
 import numpy as np
 import pandas as pd
@@ -295,7 +295,7 @@ def main():
         if not (P.FOLDER_OLAHAN_PENELITIAN / f).exists():
             print(f"berkas penelitian tidak ada: {P.FOLDER_OLAHAN_PENELITIAN / f}")
             return 1
-    print(f"Waktu pemeriksaan : {datetime.now(timezone.utc).isoformat(timespec='seconds')}")
+    print(f"Waktu pemeriksaan : {datetime.now(UTC).isoformat(timespec='seconds')}")
     print("Artikel           : Equivalent: Jurnal Ilmiah Sosial Teknik (2026), Tabel 4 sampai 7")
     # jalur relatif, supaya berkas bukti tidak memuat nama pengguna komputer
     folder = P.FOLDER_OLAHAN_PENELITIAN

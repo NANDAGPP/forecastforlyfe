@@ -11,7 +11,7 @@ per JEDA_DETIK tiap instance, dengan satu percobaan dan batas waktu pendek.
 import json
 import threading
 import time
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 
 import requests
 
@@ -43,7 +43,7 @@ def _minta_binance(batas_waktu=5):
 
 
 def _simpan(isi):
-    waktu = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    waktu = datetime.now(UTC).isoformat(timespec="seconds")
     baru = {t["symbol"]: {"harga_usdt": float(t["lastPrice"]),
                           "perubahan_24j_persen": float(t["priceChangePercent"]),
                           "diperbarui": waktu} for t in isi}

@@ -1,7 +1,7 @@
 """Simpan dan baca hasil batch. Bisa SQLite (bawaan) atau PostgreSQL."""
 import json
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 
 import pandas as pd
 from sqlalchemy import create_engine, event, inspect, text
@@ -89,11 +89,6 @@ def baca(sql, **param):
         return pd.read_sql(text(sql), k, params=param)
 
 
-def ada_tabel(nama):
-    with mesin().connect() as k:
-        return inspect(k).has_table(nama)
-
-
 def simpan_keadaan(k, kunci, isi):
     k.execute(text("DELETE FROM keadaan WHERE kunci = :k"), {"k": kunci})
     k.execute(text("INSERT INTO keadaan (kunci, nilai) VALUES (:k, :v)"),
@@ -147,5 +142,5 @@ def catat_log(mulai, status, tanggal_data=None, sumber=None, pesan=""):
     with mesin().begin() as k:
         k.execute(text("INSERT INTO log_batch (mulai, selesai, status, tanggal_data, sumber, pesan) "
                        "VALUES (:m, :s, :st, :t, :su, :p)"),
-                  {"m": mulai, "s": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                  {"m": mulai, "s": datetime.now(UTC).isoformat(timespec="seconds"),
                    "st": status, "t": tanggal_data, "su": sumber, "p": pesan[:4000]})

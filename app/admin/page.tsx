@@ -81,7 +81,7 @@ export default function AdminPage() {
       const dataAktor = await getAktorSaatIni();
       setAktor(dataAktor);
     } catch {
-      // Abaikan jika verifikasi sesi gagal di mode contoh
+      // Nama aktor hanya untuk tampilan. Akses tetap dijaga proxy.ts
     }
 
     try {

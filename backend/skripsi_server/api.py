@@ -15,7 +15,7 @@ import os
 import re
 import time
 from contextlib import asynccontextmanager
-from functools import lru_cache
+from functools import cache
 from typing import Any
 
 import numpy as np
@@ -213,7 +213,7 @@ def _mdd_jendela(jendela, alokasi):
     return risiko.mdd(np.cumprod(1 + jendela @ alokasi))[0]
 
 
-@lru_cache(maxsize=None)
+@cache
 def _csv(nama):
     """Hasil penelitian tidak berubah selama sistem berjalan, jadi cukup dibaca sekali."""
     f = P.FOLDER_HASIL_PENELITIAN / nama
