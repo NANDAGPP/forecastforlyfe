@@ -2,17 +2,20 @@
 
 import { useSyncExternalStore, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import Link from 'next/link';
 import {
   subscribeConsent,
   getConsentSnapshot,
   getConsentServerSnapshot,
+  getDemoSnapshot,
   grantConsent,
+  startDemo,
 } from '@/lib/consentStore';
 import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
 import Reveal from './Reveal';
 import BackgroundHills from './BackgroundHills';
+import DemoBanner from './DemoBanner';
+import TautanPengelola from './TautanPengelola';
 
 const EXP_OPTIONS = [
   { value: '', label: 'Pilih salah satu…' },
@@ -25,6 +28,7 @@ const EXP_OPTIONS = [
 export default function ConsentGate({ children }: { children: ReactNode }) {
   const pathname = usePathname() || '';
   const consented = useSyncExternalStore(subscribeConsent, getConsentSnapshot, getConsentServerSnapshot);
+  const demo = useSyncExternalStore(subscribeConsent, getDemoSnapshot, getConsentServerSnapshot);
   const [experience, setExperience] = useState('');
   const [willing, setWilling] = useState(false);
   const [agree, setAgree] = useState(false);
@@ -39,7 +43,16 @@ export default function ConsentGate({ children }: { children: ReactNode }) {
     return <>{children}</>;
   }
 
-  if (consented) return <>{children}</>;
+  // Responden yang sudah menyetujui formulir tidak melihat pita demo.
+  if (consented || demo) {
+    return (
+      <>
+        {!consented && <DemoBanner />}
+        {children}
+        <TautanPengelola />
+      </>
+    );
+  }
 
   const expMissing = experience === '';
   const canSubmit = !expMissing && willing && agree;
@@ -83,31 +96,7 @@ export default function ConsentGate({ children }: { children: ReactNode }) {
             }}
           >
             <Logo size="md" />
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <Link
-                href="/admin"
-                style={{
-                  font: "400 12.5px 'IBM Plex Sans',sans-serif",
-                  color: 'var(--ink2)',
-                  textDecoration: 'none',
-                  borderBottom: '1px solid var(--linkline)',
-                }}
-              >
-                Admin
-              </Link>
-              <Link
-                href="/super-admin"
-                style={{
-                  font: "400 12.5px 'IBM Plex Sans',sans-serif",
-                  color: 'var(--ink2)',
-                  textDecoration: 'none',
-                  borderBottom: '1px solid var(--linkline)',
-                }}
-              >
-                Super Admin
-              </Link>
-              <ThemeToggle />
-            </div>
+            <ThemeToggle />
           </div>
         </div>
 
@@ -151,6 +140,39 @@ export default function ConsentGate({ children }: { children: ReactNode }) {
               >
                 Sebelum memulai
               </h1>
+
+              {/* Mode demo: melihat sistem tanpa menjadi responden */}
+              <div
+                style={{
+                  marginTop: 22,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '14px 20px',
+                }}
+              >
+                <p style={{ margin: 0, flex: '1 1 260px', font: "400 14.5px/1.6 'IBM Plex Sans',sans-serif", color: 'var(--ink2)' }}>
+                  Hanya ingin melihat aplikasinya? Buka demo tanpa mengisi formulir atau kuesioner. Angkanya bukan saran
+                  investasi.
+                </p>
+                <button
+                  type="button"
+                  onClick={startDemo}
+                  style={{
+                    height: 48,
+                    padding: '0 24px',
+                    border: '1px solid var(--ink)',
+                    background: 'transparent',
+                    color: 'var(--ink)',
+                    borderRadius: 999,
+                    font: "500 15px 'IBM Plex Sans',sans-serif",
+                    cursor: 'pointer',
+                  }}
+                >
+                  Lihat demo
+                </button>
+              </div>
 
               {/* Disclaimer */}
               <div
@@ -331,6 +353,7 @@ export default function ConsentGate({ children }: { children: ReactNode }) {
             </div>
           </Reveal>
         </div>
+        <TautanPengelola />
       </div>
     </>
   );
