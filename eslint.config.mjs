@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Backend Python: tidak ada kode JavaScript milik proyek di sini, hanya pustaka di .venv.
+    "backend/**",
   ]),
 ]);
 
