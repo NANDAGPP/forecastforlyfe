@@ -47,3 +47,6 @@ next-env.d.ts
 
 # dibuat otomatis oleh next dev
 AGENTS.md
+
+# draf naskah yang ditulis notebook 07, bukan bukti hasil
+/backend/hasil/draf_temuan_bab4.txt

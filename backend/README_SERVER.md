@@ -202,7 +202,7 @@ sudo certbot --nginx -d domain-anda.com
 
 Domain harus sudah mengarah ke alamat IP VPS sebelum `certbot` dijalankan. Nginx meneruskan
 `/api/` ke FastAPI dan sisanya ke Next.js, dengan log akses mati dan kalkulator dibatasi sekitar
-10 permintaan per detik per IP. Lalu kerjakan `DAFTAR_PERIKSA_SUS.md`.
+10 permintaan per detik per IP.
 
 ### Kalau Binance menolak alamat VPS (HTTP 451)
 
